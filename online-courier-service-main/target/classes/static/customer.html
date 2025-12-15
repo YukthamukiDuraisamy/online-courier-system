@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CourierPro - Professional Courier Services</title>
+    <link rel="stylesheet" href="/css/customer.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <i class="fas fa-shipping-fast"></i>
+                    <span>CourierPro</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#services" class="nav-link">Services</a>
+                    <a href="#track" class="nav-link">Track</a>
+                    <a href="#book" class="nav-link">Ship</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn btn-outline" id="loginBtn">
+                        <i class="fas fa-user"></i> Login
+                    </button>
+                    <button class="btn btn-primary" id="signupBtn">
+                        <i class="fas fa-user-plus"></i> Sign Up
+                    </button>
+                </div>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="nav-brand">
+                <i class="fas fa-shipping-fast"></i>
+                <span>CourierPro</span>
+            </div>
+            <button class="mobile-menu-close" id="mobileMenuClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-links">
+            <a href="#home" class="mobile-nav-link">Home</a>
+            <a href="#services" class="mobile-nav-link">Services</a>
+            <a href="#track" class="mobile-nav-link">Track</a>
+            <a href="#book" class="mobile-nav-link">Ship</a>
+            <a href="#contact" class="mobile-nav-link">Contact</a>
+            <a href="#" class="mobile-nav-link" id="mobileLogin">Login</a>
+            <a href="#" class="mobile-nav-link" id="mobileSignup">Sign Up</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Fast, Reliable <span class="highlight">Courier Services</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Experience seamless shipping with real-time tracking, competitive rates, and guaranteed delivery.
+                        Your packages, our priority.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-large" onclick="scrollToSection('track')">
+                            <i class="fas fa-search"></i> Track Package
+                        </button>
+                        <button class="btn btn-secondary btn-large" onclick="scrollToSection('book')">
+                            <i class="fas fa-box"></i> Ship Now
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-graphic">
+                        <div class="delivery-truck">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="delivery-path"></div>
+                        <div class="delivery-boxes">
+                            <div class="box"></div>
+                            <div class="box"></div>
+                            <div class="box"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Track Section -->
+        <section class="quick-track-section">
+            <div class="container">
+                <div class="quick-track-card">
+                    <h3 class="quick-track-title">
+                        <i class="fas fa-search"></i> Quick Track
+                    </h3>
+                    <div class="quick-track-form">
+                        <input type="text" id="quickTrackId" class="form-input" placeholder="Enter tracking number">
+                        <button class="btn btn-primary" onclick="quickTrackShipment()">
+                            <i class="fas fa-search"></i> Track
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Our Services</h2>
+                    <p class="section-subtitle">Choose from our range of professional courier services</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <h3 class="service-title">Express Delivery</h3>
+                        <p class="service-description">Same-day delivery for urgent packages within the city</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> 2-4 hour delivery</li>
+                            <li><i class="fas fa-check"></i> Real-time tracking</li>
+                            <li><i class="fas fa-check"></i> Signature required</li>
+                        </ul>
+                    </div>
+                    <div class="service-card featured">
+                        <div class="service-badge">Most Popular</div>
+                        <div class="service-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <h3 class="service-title">Standard Delivery</h3>
+                        <p class="service-description">Reliable next-day delivery at competitive rates</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Next-day delivery</li>
+                            <li><i class="fas fa-check"></i> Insurance included</li>
+                            <li><i class="fas fa-check"></i> SMS notifications</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3 class="service-title">International</h3>
+                        <p class="service-description">Worldwide shipping with customs support</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Global network</li>
+                            <li><i class="fas fa-check"></i> Customs clearance</li>
+                            <li><i class="fas fa-check"></i> 3-7 day delivery</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Track Section -->
+        <section id="track" class="track-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Track Your Package</h2>
+                    <p class="section-subtitle">Enter your tracking number to get real-time updates</p>
+                </div>
+                <div class="track-container">
+                    <div class="track-form-card">
+                        <div class="track-form">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-barcode"></i> Tracking Number
+                                </label>
+                                <input type="text" id="trackingNumber" class="form-input" placeholder="e.g., 12345">
+                            </div>
+                            <button class="btn btn-primary btn-full" onclick="trackShipment()">
+                                <i class="fas fa-search"></i> Track Package
+                            </button>
+                        </div>
+                    </div>
+                    <div class="track-result" id="trackResult" style="display: none;">
+                        <div class="track-header">
+                            <h3 class="track-title">Package Status</h3>
+                            <div class="track-id"></div>
+                        </div>
+                        <div class="track-status">
+                            <div class="status-indicator">
+                                <div class="status-dot"></div>
+                                <div class="status-text"></div>
+                            </div>
+                        </div>
+                        <div class="track-timeline">
+                            <!-- Timeline will be populated dynamically -->
+                        </div>
+                        <div class="track-details">
+                            <div class="detail-row">
+                                <span class="detail-label">From:</span>
+                                <span class="detail-value" id="trackOrigin">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">To:</span>
+                                <span class="detail-value" id="trackDestination">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Recipient:</span>
+                                <span class="detail-value" id="trackRecipient">-</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Created:</span>
+                                <span class="detail-value" id="trackCreated">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Book Shipment Section -->
+        <section id="book" class="book-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Book a Shipment</h2>
+                    <p class="section-subtitle">Fill in the details to schedule your delivery</p>
+                </div>
+                <div class="book-container">
+                    <form class="book-form" id="bookingForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label required">
+                                    <i class="fas fa-map-marker-alt"></i> Pickup Location
+                                </label>
+                                <input type="text" id="origin" name="origin" class="form-input" placeholder="Enter pickup address" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label required">
+                                    <i class="fas fa-flag-checkered"></i> Delivery Location
+                                </label>
+                                <input type="text" id="destination" name="destination" class="form-input" placeholder="Enter delivery address" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label required">
+                                    <i class="fas fa-user"></i> Recipient Name
+                                </label>
+                                <input type="text" id="recipientName" name="recipientName" class="form-input" placeholder="Enter recipient's full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-phone"></i> Recipient Phone
+                                </label>
+                                <input type="tel" id="recipientPhone" name="recipientPhone" class="form-input" placeholder="+1 (555) 123-4567">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-box"></i> Package Type
+                                </label>
+                                <select id="packageType" name="packageType" class="form-select">
+                                    <option value="document">Document</option>
+                                    <option value="package">Package</option>
+                                    <option value="fragile">Fragile Item</option>
+                                    <option value="electronics">Electronics</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-weight-hanging"></i> Weight (kg)
+                                </label>
+                                <input type="number" id="weight" name="weight" class="form-input" placeholder="0.5" step="0.1" min="0.1">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-sticky-note"></i> Special Instructions
+                            </label>
+                            <textarea id="instructions" name="instructions" class="form-textarea" rows="3" placeholder="Any special handling instructions..."></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline btn-large" onclick="calculatePrice()">
+                                <i class="fas fa-calculator"></i> Calculate Price
+                            </button>
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <i class="fas fa-paper-plane"></i> Book Shipment
+                            </button>
+                        </div>
+                        <div class="price-estimate" id="priceEstimate" style="display: none;">
+                            <div class="price-info">
+                                <span class="price-label">Estimated Cost:</span>
+                                <span class="price-amount" id="estimatedPrice">$0.00</span>
+                            </div>
+                        </div>
+                    </form>
+                    <div class="booking-success" id="bookingSuccess" style="display: none;">
+                        <div class="success-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3 class="success-title">Shipment Booked Successfully!</h3>
+                        <p class="success-message">Your tracking number is:</p>
+                        <div class="tracking-number" id="newTrackingNumber"></div>
+                        <div class="success-actions">
+                            <button class="btn btn-primary" onclick="trackNewShipment()">
+                                <i class="fas fa-search"></i> Track This Package
+                            </button>
+                            <button class="btn btn-outline" onclick="bookAnother()">
+                                <i class="fas fa-plus"></i> Book Another
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Get in Touch</h2>
+                    <p class="section-subtitle">We're here to help with all your shipping needs</p>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <h3 class="contact-title">Call Us</h3>
+                            <p class="contact-detail">+1 (555) 123-4567</p>
+                            <p class="contact-note">24/7 Customer Support</p>
+                        </div>
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <h3 class="contact-title">Email Us</h3>
+                            <p class="contact-detail">support@courierpro.com</p>
+                            <p class="contact-note">Response within 2 hours</p>
+                        </div>
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <h3 class="contact-title">Visit Us</h3>
+                            <p class="contact-detail">123 Shipping Street<br>Logistics City, LC 12345</p>
+                            <p class="contact-note">Mon-Fri, 8AM-6PM</p>
+                        </div>
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h3 class="contact-title">Live Chat</h3>
+                            <p class="contact-detail">Instant support</p>
+                            <button class="btn btn-primary btn-small">
+                                <i class="fas fa-comment"></i> Start Chat
+                            </button>
+                        </div>
+                    </div>
+                    <div class="contact-form-container">
+                        <form class="contact-form">
+                            <h3 class="form-title">Send us a Message</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Name</label>
+                                    <input type="text" name="name" class="form-input" placeholder="Your name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" name="email" class="form-input" placeholder="your.email@example.com" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Subject</label>
+                                <select name="subject" class="form-select">
+                                    <option>General Inquiry</option>
+                                    <option>Tracking Issue</option>
+                                    <option>Billing Question</option>
+                                    <option>Service Complaint</option>
+                                    <option>Partnership</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Message</label>
+                                <textarea name="message" class="form-textarea" rows="4" placeholder="How can we help you?" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">
+                                <i class="fas fa-paper-plane"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <div class="nav-brand">
+                            <i class="fas fa-shipping-fast"></i>
+                            <span>CourierPro</span>
+                        </div>
+                        <p class="footer-description">
+                            Your trusted partner for fast, reliable, and secure courier services worldwide.
+                        </p>
+                        <div class="social-links">
+                            <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Express Delivery</a></li>
+                        <li><a href="#">Standard Shipping</a></li>
+                        <li><a href="#">International</a></li>
+                        <li><a href="#">Bulk Orders</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Track Package</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Report Issue</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 class="footer-title">Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 CourierPro. All rights reserved.</p>
+                <div class="footer-links-bottom">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Sign In to CourierPro</h3>
+                <button class="modal-close" onclick="closeModal('loginModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="login-form">
+                    <div class="form-group">
+                        <label class="form-label">Email or Username</label>
+                        <input type="text" name="email" class="form-input" placeholder="Enter your email or username" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-input" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                </form>
+                <div class="modal-footer">
+                    <p>Don't have an account? <a href="#" onclick="switchModal('loginModal', 'signupModal')">Sign up here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal-overlay" id="signupModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Create Your Account</h3>
+                <button class="modal-close" onclick="closeModal('signupModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="signup-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">First Name</label>
+                            <input type="text" name="firstName" class="form-input" placeholder="John" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" name="lastName" class="form-input" placeholder="Doe" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" class="form-input" placeholder="john.doe@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" name="phone" class="form-input" placeholder="+1 (555) 123-4567" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-input" placeholder="Create a strong password" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" required>
+                            <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                </form>
+                <div class="modal-footer">
+                    <p>Already have an account? <a href="#" onclick="switchModal('signupModal', 'loginModal')">Sign in here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/customer.js"></script>
+</body>
+</html>

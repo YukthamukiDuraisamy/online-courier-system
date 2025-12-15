@@ -1,0 +1,22 @@
+package com.courier.repository;
+
+import com.courier.model.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+/**
+ * Repository interface for User entity.
+ * Provides database access methods for User operations.
+ */
+@Repository
+public interface UserRepository extends JpaRepository<User, Long> {
+    
+    /**
+     * Find a user by username.
+     * @param username the username to search for
+     * @return an Optional containing the user if found
+     */
+    Optional<User> findByUsername(String username);
+}
